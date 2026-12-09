@@ -1,4 +1,6 @@
-Analysis code for the pediatric ICU outcome prediction study
+# Pediatric-ICU-Outcome-Prediction
+
+Analytical code and reproducibility materials for interpretable machine learning models predicting in-hospital mortality and prolonged pediatric ICU stays using physiological and diagnosis-related data from the Pediatric Intensive Care (PIC) database.
 
 Access to the PIC data is administered by PhysioNet (https://physionet.org/content/picdb/1.1.0/). Use the original top-level CSV files in the extracted archive. The updated surgical table in V1.1.0 uses a different item dictionary.
 
