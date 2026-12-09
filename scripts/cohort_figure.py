@@ -8,6 +8,7 @@ import pandas as pd
 from matplotlib.patches import FancyBboxPatch
 from sklearn.model_selection import StratifiedGroupKFold, train_test_split
 from sensitivity import linked_vitals
+from plos_tiff import save_plos_tiff
 
 
 def make_figure(directory, cohort_csv, output):
@@ -73,12 +74,13 @@ def make_figure(directory, cohort_csv, output):
         f"{prolonged.sum():,} of {len(cohort):,} stays ({prolonged.mean():.2%})",
         f"Test: {prolonged.iloc[los_test].sum()} events in {len(los_test):,} stays"])
     fig.savefig(output, metadata={"CreationDate": None})
+    save_plos_tiff(fig, Path(output).with_suffix(".tif"))
     plt.close(fig)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pic_directory", type=Path)
+    parser.add_argument("pic_directory", type=Path
     parser.add_argument("cohort_csv", type=Path)
     parser.add_argument("output_pdf", type=Path)
     args = parser.parse_args()

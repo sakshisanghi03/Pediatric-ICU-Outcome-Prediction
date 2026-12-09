@@ -28,7 +28,9 @@ Tables S11–S12: run sensitivity.py as shown above. The script reports the matc
 For Fig 1 run:
 python cohort_figure.py /path/to/top-level-pic-directory "csv files/revised_early_prediction_dataset.csv" Fig1.pdf
 
-Fig 2: notebook 02 cell 30 writes "Distribution of primary diagnosis categories.pdf". Use this file as figures/Fig2.pdf in Overleaf.
+Fig 2: notebook 02 cell 30 writes "image_output/Fig2.pdf". Use this file as figures/Fig2.pdf in Overleaf.
 Fig 3: notebook 03 cell 94 writes Fig3A.pdf and notebook 04 cell 25 writes Fig3B.pdf. The plotting seed controls point placement in the SHAP display.
 Supplementary Fig S1: notebook 03 cell 65 writes S1FigA.pdf and notebook 04 cell 18 writes S1FigB.pdf. The supplementary TeX file pairs the two calibration panels.
 Supplementary Fig S2: notebook 03 cell 96 writes S2Fig.pdf using the grouped SHAP values in cell 95.
+
+TIFF exports: Run notebooks 02–04 with notebooks/ as the working directory and Arial installed. The figure cells listed above also write 300 DPI, LZW-compressed .tif files to image_output/. For Fig 1, pass notebooks/image_output/Fig1.pdf as the output path when running scripts/cohort_figure.py from the repository root. The script writes Fig1.tif beside the PDF.
